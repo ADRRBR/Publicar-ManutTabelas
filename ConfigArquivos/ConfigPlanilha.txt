@@ -1,0 +1,7 @@
+[CAMINHO]|C:\ADRRBR\Desenvolvimento\Fluxo de Caixa
+[NOME]|TAB_Movimento_Bancario_Importa.xlsx
+[PASTA TRABALHO]|Diário-Abril
+[LINHA CABECALHO]|3
+[QTD LINHAS DADOS]|50000
+[FAIXA DE CELULAS]|A:E
+
