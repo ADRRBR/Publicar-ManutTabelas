@@ -29,6 +29,13 @@ def conectaBancoDados():
 
 #-----------------------------------------------------------------------------------
 
+@app.route('/', methods=['GET'])
+def inicio():
+    return jsonify({
+        'status': 'OK',
+        'mensagem': 'API ManutTabelas está funcionando!'
+    }), 200
+    
 @app.route('/ADRRBR/cadastros/manutencao/tabelas/<string:tabela>/<string:operacao>', methods=['POST'])
 def cadastrosManutencao(tabela, operacao):
     logExec = preparaLog()
