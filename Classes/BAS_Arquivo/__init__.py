@@ -1,30 +1,30 @@
 import os
 
-def ExisteArquivo(caminhoArquivo, nomeArquivo):
-    return os.path.exists(caminhoArquivo + nomeArquivo)
+def ExisteArquivo(caminho_nomeArquivo):
+    return os.path.exists(caminho_nomeArquivo)
 
-def AbreArquivo (caminhoArquivo, nomeArquivo):
-    if not ExisteArquivo(caminhoArquivo, nomeArquivo):
-        print('O arquivo não foi localizado em ' + caminhoArquivo + nomeArquivo + '.')
+def AbreArquivo (caminho_nomeArquivo):
+    if not ExisteArquivo(caminho_nomeArquivo):
+        print('O arquivo não foi localizado em ' + caminho_nomeArquivo + '.')
         return False
 
     try:
-        arq = open(caminhoArquivo + nomeArquivo)
+        arq = open(caminho_nomeArquivo)
     except Exception as erro:
-        print(f'Ocorreu o erro {erro}.' + ' ao tentar abrir o arquivo em ' + caminhoArquivo + nomeArquivo + '.')
+        print(f'Ocorreu o erro {erro}.' + ' ao tentar abrir o arquivo em ' + caminho_nomeArquivo + '.')
         return False
 
     return arq
 
-def CriaArquivo (caminhoArquivo, nomeArquivo):
-    if ExisteArquivo(caminhoArquivo, nomeArquivo):
-        print('O arquivo já existe em ' + caminhoArquivo + nomeArquivo + '.')
+def CriaArquivo (caminho_nomeArquivo):
+    if ExisteArquivo(caminho_nomeArquivo):
+        print('O arquivo já existe em ' + caminho_nomeArquivo + '.')
         return False
 
     try:
-        arq = open(caminhoArquivo + nomeArquivo, 'w')
+        arq = open(caminho_nomeArquivo, 'w')
     except Exception as erro:
-        print(f'Ocorreu o erro {erro}.' + ' ao tentar abrir o arquivo em ' + caminhoArquivo + nomeArquivo + '.')
+        print(f'Ocorreu o erro {erro}.' + ' ao tentar abrir o arquivo em ' + caminho_nomeArquivo + '.')
         return False
 
     return arq

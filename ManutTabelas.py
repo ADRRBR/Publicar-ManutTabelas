@@ -11,13 +11,22 @@ def preparaLog():
 
     dt = dtm.now()
     dtf = dt.strftime('%Y%m%d_%H%M%S')
-    caminho = os.getcwd() + "\ConfigArquivos\LogExecucao\ ".strip()
     arquivoLogExecucao = f'LogExecucao_{dtf}.log'
-
-    logExec = CriaArquivo(caminho, arquivoLogExecucao)
+    
+    # --- caminho = os.getcwd() + "\ConfigArquivos\LogExecucao\ ".strip()
+    
+    caminho  = os.path.dirname(os.path.abspath(__file__)) 
+    arquivoLogExecucao = os.path.join(
+                         caminho,
+                         "ConfigArquivos",
+                         "LogExecucao",
+                         arquivoLogExecucao
+                         )
+                        
+    logExec = CriaArquivo(arquivoLogExecucao)
 
     if not logExec:
-        mensagem = {'Mensagem:': 'Arquivo de LOG: ' + caminho + arquivoLogExecucao}
+        mensagem = {'Mensagem:': 'Arquivo de LOG: ' + arquivoLogExecucao}
         return jsonify(mensagem)
 
     return logExec

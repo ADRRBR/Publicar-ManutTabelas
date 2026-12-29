@@ -168,19 +168,28 @@ class ConexaoSQLServer:
 
         #Arquivo de Configuração não Informado, Assume o Caminho e Nome Padrão
         if (__CaminhoArquivo == '' or __NomeArquivo == ''):
-            __CaminhoArquivo = os.getcwd() + "\ConfigArquivos\ ".strip()
+        
             __NomeArquivo = 'ConfigSQLServer.txt'
 
-        if not ExisteArquivo(__CaminhoArquivo, __NomeArquivo):
+            ## --- __CaminhoArquivo = os.getcwd() + "\ConfigArquivos\ ".strip()
+           
+            __CaminhoArquivo = os.path.dirname(os.path.abspath(__file__)) 
+            __NomeArquivo = os.path.join(
+                            __CaminhoArquivo,
+                            "ConfigArquivos",
+                            __NomeArquivo
+                            )
+
+        if not ExisteArquivo(__NomeArquivo):
             self.__status = StatusExecucao.Erro
-            self.__mensagem = 'O arquivo de configuração para conexão com o SQL Server não foi localizado em ' + __CaminhoArquivo + __NomeArquivo + '. Método < conectaArquivoConfig >'
+            self.__mensagem = 'O arquivo de configuração para conexão com o SQL Server não foi localizado em ' + __NomeArquivo + '. Método < conectaArquivoConfig >'
             return
 
         try:
-            arq = AbreArquivo(__CaminhoArquivo, __NomeArquivo)
+            arq = AbreArquivo(__NomeArquivo)
             if arq == False:
                 self.__status = StatusExecucao.Erro
-                self.__mensagem = 'Não foi possível ler o arquivo de configuração para conexão com o SQL Server em ' + __CaminhoArquivo + __NomeArquivo + '. Método < conectaArquivoConfig >'
+                self.__mensagem = 'Não foi possível ler o arquivo de configuração para conexão com o SQL Server em ' + __NomeArquivo + '. Método < conectaArquivoConfig >'
                 return
 
             linhas = arq.readlines()
