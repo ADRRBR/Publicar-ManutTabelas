@@ -174,7 +174,7 @@ class ConexaoSQLServer:
             ## --- __CaminhoArquivo = os.getcwd() + "\ConfigArquivos\ ".strip()
            
             __CaminhoArquivo = os.path.abspath(
-                    os.path.join(os.path.dirname(__file__), "..", "..", ".."
+                    os.path.join(os.path.dirname(__file__), "..", "..", "..")
                     )
                     
             __NomeArquivo = os.path.join(
