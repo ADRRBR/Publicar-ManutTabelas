@@ -15,7 +15,7 @@ def preparaLog():
     
     # --- caminho = os.getcwd() + "\ConfigArquivos\LogExecucao\ ".strip()
     
-    caminho  = os.path.dirname(os.path.abspath(__file__) 
+    caminho  = os.path.dirname(os.path.abspath(__file__)) 
     arquivoLogExecucao = os.path.join(
                          caminho,
                          "ConfigArquivos",
